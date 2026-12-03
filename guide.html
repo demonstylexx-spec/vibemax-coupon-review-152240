@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merchant guide | VibeMax Coupon Executor</title>
+<link rel="stylesheet" href="./review.css">
+</head>
+<body>
+<main>
+<nav aria-label="Resources"><a href="./">Review resources</a></nav>
+<h1>Set up and test a member coupon</h1>
+<p>For the rupiah example, use a Shopify development store with an active Online Store, a published physical product priced at Rp 100,000 and a synthetic customer. To test shipping, configure a paid shipping rate for an Indonesian destination.</p>
+<ol>
+<li>Install VibeMax Coupon Executor on your development store. Review the permissions requested by Shopify, select <strong>Install</strong>, then open the embedded app.</li>
+<li>In Shopify Admin, open <strong>Customers</strong> and select your synthetic customer. Copy the numeric ID at the end of that customer’s page URL.</li>
+<li>Open <strong>Discounts → Create discount</strong>, then choose <strong>VibeMax Member Coupon</strong> under the app. On a fresh development installation, read the terms, select the authorization checkbox if you agree, and choose <strong>Enable development connection</strong>.</li>
+<li>Enter your own test customer’s numeric ID. Select <strong>Welcome discount (IDR)</strong>, then <strong>Review sample coupon</strong>. Review the customer, code, dates, one-use limit and qualifying subtotal. Select <strong>Create discount</strong>, copy the code, and open <strong>View discount details</strong>. You can reopen the same coupon from the Shopify Discounts list.</li>
+<li>Open the storefront, add one test product, and proceed to checkout using the assigned test customer. Apply the new code. A Rp 100,000 merchandise subtotal is below the Rp 150,000 minimum. Change the cart quantity to two and confirm a Rp 15,000 deduction on Rp 200,000 of qualifying merchandise. Shipping and taxes depend on your store.</li>
+<li>To test domestic shipping separately, create a second coupon using <strong>Indonesia domestic shipping</strong>. In checkout, remove the welcome discount, enter an eligible Indonesian address, choose a paid rate and apply the shipping code. The eligible shipping charge becomes free.</li>
+</ol>
+<p>Merchant stores with a compatible issuing system use <strong>Approved coupon</strong>. Open the embedded app’s <strong>Integration guide</strong> for server integration. Keep the connection key on your issuing server.</p>
+<p><a href="./sample-values.json">View the synthetic IDR test scenario</a></p>
+</main>
+</body>
+</html>

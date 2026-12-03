@@ -1,0 +1,16 @@
+{
+  "purpose": "Illustrative Shopify development-store test values",
+  "currency": "IDR",
+  "product_unit_price": 100000,
+  "welcome_coupon": {
+    "minimum_qualifying_merchandise_subtotal": 150000,
+    "fixed_discount": 15000,
+    "one_item_expected_discount": 0,
+    "two_items_expected_discount": 15000,
+    "two_items_merchandise_after_discount": 185000
+  },
+  "shipping_coupon": {
+    "destination_country": "ID",
+    "eligible_shipping_after_discount": 0
+  }
+}
