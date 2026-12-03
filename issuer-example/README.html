@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign a coupon approval | VibeMax Coupon Executor</title><link rel="stylesheet" href="../review.css"></head><body><main>
+<nav aria-label="Resources"><a href="../">Review resources</a> · <a href="../guide.html">Merchant guide</a></nav><h1>Test the merchant’s Approved coupon form</h1>
+<p><a href="./issuer_approval.py" download>Download the approval signer</a> · <a href="./inspect_coupon.py" download>Download the receipt client</a> · <a href="./README.en.md" download>Download this guide as Markdown</a></p>
+<p>The main review walkthrough uses <strong>Review sample coupon</strong> inside a development store. This optional exercise tests the other input to the same creation flow. A membership issuer approves terms for a particular store and customer, signs the approval on its server, and hands it to an authorized merchant. The merchant can then read the terms and choose <strong>Create discount</strong> in Shopify Admin.</p>
+<p>The included Python 3 script runs offline with the standard library. It prepares an unsigned test command, then signs that exact command with the installed store’s connection key. Shopify receives the creation request when the merchant confirms it in the app.</p>
+<h2>Steps on a development store</h2>
+<ol>
+<li><p>Use a development store you control, with a published product and a synthetic customer. In Shopify Admin, open <strong>Customers</strong> and select that customer. For a page ending in <code>/customers/123456789</code>, the ID to enter is <code>123456789</code>. Substitute the number from your own store.</p>
+</li>
+<li><p>In <strong>Apps → VibeMax Coupon Executor → Connect your issuing backend</strong>, review the terms. On a fresh installation, select the authorization checkbox and <strong>Generate connection key</strong>, then transfer the key privately to your issuer. If your test store already has a connected issuer, use its existing authorized key. Generating another key rotates the connection immediately and invalidates approvals signed with the previous key. The script prompts for the key in a local terminal with echo disabled. Keep the key out of command arguments, files, recordings, support requests and the coupon-approval field.</p>
+</li>
+<li><p>In the directory containing <code>issuer_approval.py</code>, prepare one unsigned test command. Replace the sample ID and currency below. Keep the resulting file private and available for the duration of the exercise.</p>
+<pre><code>python3 issuer_approval.py sample --customer-id 123456789 --currency IDR --rule welcome --out welcome-command.json
+</code></pre>
+<p>The example prints the generated coupon code. The file records that code, the original operation ID, the assigned customer, the amount, the minimum subtotal and the 30-day validity. The test command is restricted to Shopify development stores. The IDR example gives Rp 15,000 off Rp 150,000. Other currencies use 15 off 150 in the chosen currency.</p>
+</li>
+<li><p>Sign the saved command. Replace the example domain with your installed store’s permanent <code>myshopify.com</code> domain. Enter its connection key at the hidden prompt.</p>
+<pre><code>python3 issuer_approval.py sign --shop my-review-shop.myshopify.com --command welcome-command.json
+</code></pre>
+<p>Copy the single output line. It is a short-lived, store-bound authorization containing the coupon terms, suitable for private delivery to the authorized merchant.</p>
+</li>
+<li><p>In <strong>Discounts → Create discount → VibeMax Member Coupon</strong>, paste the output into <strong>Approved coupon → Coupon approval</strong>. Choose <strong>Review approval</strong>. Check the code, customer, value, threshold and dates against the saved command. Choose <strong>Create discount</strong>, select <strong>View discount details</strong>, and reopen the same coupon from <strong>Discounts</strong>. Follow the checkout steps in the main reviewer instructions.</p>
+</li>
+<li><p>To test a separate domestic shipping coupon, run step 3 with <code>--rule shipping --out shipping-command.json</code>, then sign that new file. Use an Indonesian destination and an eligible paid shipping method. Remove the welcome code before applying the shipping code.</p>
+</li>
+</ol>
+<p>When an approval expires before confirmation, sign the same saved command again. If creation has an uncertain outcome, check the exact coupon code in Shopify and reconcile the issuer’s operation before taking another action. A new sample is a different coupon.</p>
+<h2>Reproduce the product-specific example shown in the film</h2>
+<p>Start a new welcome command using step 3 and your own synthetic customer&#39;s ID. Before signing, open that unsigned file in a JSON editor. Under <code>variables.input</code>, keep the generated code, operation ID and assigned customer. Set <code>endsAt</code> to seven days after <code>startsAt</code> in UTC. In the first metafield’s <code>value</code> (a JSON-encoded string), keep the existing currency at <code>IDR</code>, set <code>value</code> to <code>12000</code> and <code>minimumSpend</code> to <code>150000</code>, and set <code>productIds</code> to an array containing the Shopify product GID. Get the number from the selected product page in your own Shopify Admin. For a URL ending in <code>/products/123456789</code>, use <code>[&quot;gid://shopify/Product/123456789&quot;]</code>. Preserve the metafield’s JSON string encoding and save once, before signing. Use this saved version for both creation and receipt recovery.</p>
+<p>Follow steps 4 and 5. Confirm that the preview names the intended product ID and shows seven days, Rp 12,000 off, the Rp 150,000 minimum, the correct customer and one use. Add two units of your eligible Rp 100,000 product to checkout and apply the new code as the assigned customer. With Rp 200,000 in qualifying merchandise the expected deduction is Rp 12,000. Your store determines shipping and taxes. See <a href="./recovery.html">the receipt recovery exercise</a> to compare the created discount ID and current status.</p>
+<h2>Implementing the handoff in an issuing system</h2>
+<p>Use the exact UTF-8 bytes of the issuer’s persisted, approved Shopify CREATE envelope. Preserve the operation ID and bytes, including whitespace, across the Admin handoff and any server-side recovery. The script’s sample shows the supported Function handle <code>vibemax-member-coupon</code>, a single Shopify Customer GID, the discount class, the one-use settings and the app-owned configuration metafield. In a deployed issuer, use the terms and stable identifiers from its approved business transaction.</p>
+<div class="tables"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>What the issuer signs</th>
+<th>What the authorized recipient receives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Approved coupon</strong> in the embedded Admin form</td>
+<td>Encode the exact CREATE body as unpadded base64url. Join <code>coupon-approval-v1</code>, the lowercase shop domain, the decimal expiry in Unix milliseconds, and that encoded payload with a single LF between fields. Compute lowercase hex HMAC-SHA256 using the UTF-8 text of the connection key.</td>
+<td>Give the merchant <code>expiryMs.payload.mac</code>. The server accepts at most 15 minutes of remaining validity. The offline example uses 10 minutes.</td>
+</tr>
+<tr>
+<td>Direct server <strong>POST /internal/coupons</strong></td>
+<td>Join the decimal request timestamp in Unix milliseconds, one LF, and the original raw JSON body. Compute lowercase hex HMAC-SHA256 with the connection key as UTF-8 text. The server accepts timestamps within two minutes of its clock.</td>
+<td>Send the JSON body with <code>Content-Type: application/json</code> and the <code>x-vibemax-shop</code>, <code>x-vibemax-timestamp</code> and <code>x-vibemax-signature</code> headers.</td>
+</tr>
+</tbody></table></div>
+<p>Each interface authenticates its own representation. This exercise uses the Admin form throughout. For external issuer acceptance, verify the actual issuer’s signing, private handoff, exact-code recovery and saved Shopify discount reference in its own test environment.</p>
+
+
+</main></body></html>

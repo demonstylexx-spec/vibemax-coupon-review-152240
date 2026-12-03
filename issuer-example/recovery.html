@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Find and inspect a coupon | VibeMax Coupon Executor</title><link rel="stylesheet" href="../review.css"></head><body><main>
+<nav aria-label="Resources"><a href="../">Review resources</a> · <a href="../guide.html">Merchant guide</a></nav><h1>Find and inspect the coupon created in Shopify Admin</h1>
+<p><a href="./issuer_approval.py" download>Download the approval signer</a> · <a href="./inspect_coupon.py" download>Download the receipt client</a> · <a href="./recovery.en.md" download>Download this guide as Markdown</a></p>
+<p>Use this check after completing the <strong>Approved coupon</strong> exercise in <a href="./README.html">the issuer walkthrough</a>. The issuer looks up the exact saved code, compares the returned Shopify ID with the one the merchant saw, and then reads the discount’s current status and usage count. These two server requests also illustrate how the issuer investigates a missing creation receipt.</p>
+<ol>
+<li><p>Keep the original unsigned command file from the issuer exercise. In Shopify Admin, reopen the newly created coupon from <strong>Discounts</strong> and note the number at the end of its details URL. Confirm the displayed code matches the code in the saved command.</p>
+</li>
+<li><p>On the issuing server or the reviewer’s local terminal, use Python 3 to run the companion client. Set <code>APP_ORIGIN</code> to the verified HTTPS origin of the same installed test app, <code>SHOP_DOMAIN</code> to the development store’s canonical domain and <code>DISCOUNT_ID</code> to the number just observed. In the directory containing the two Python files, run:</p>
+<pre><code>python3 inspect_coupon.py --origin &quot;$APP_ORIGIN&quot; --shop &quot;$SHOP_DOMAIN&quot; --command welcome-command.json --admin-discount-id &quot;$DISCOUNT_ID&quot;
+</code></pre>
+<p>Enter the existing connection key for this installation at the hidden prompt. A freshly generated key rotates the installation’s connection, so use the same key used to sign the approval. Keep the key in the issuing environment throughout the exercise.</p>
+</li>
+<li><p>On success, the output shows the <strong>exact code</strong>, <strong>Shopify DiscountCodeNode ID</strong>, <strong>status</strong>, and <strong>asyncUsageCount</strong>. A current, newly created coupon should normally show <code>ACTIVE</code>. Usage counts are asynchronous; stopping at the calculated checkout total does not complete an order. If either read is inconclusive or the ID differs, retain the original receipt and check the discount in Admin before taking any further action.</p>
+</li>
+</ol>
+<p>The client sends exactly one <strong>FIND</strong> and, after the local ID check, one <strong>INSPECT</strong> to <code>POST /internal/coupons</code>. Both are read operations. Each request uses the installed shop’s canonical domain and a current 13-digit Unix-millisecond timestamp. The issuer signs the timestamp, one LF and the exact UTF-8 JSON bytes with HMAC-SHA256 and sends the lowercase hexadecimal signature in <code>x-vibemax-signature</code>. The other required headers are <code>x-vibemax-timestamp</code>, <code>x-vibemax-shop</code> and <code>Content-Type: application/json</code>. The merchant’s <strong>Approved coupon</strong> field uses the separate short-lived signature described in the issuer walkthrough.</p>
+<div class="tables"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Input and response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FIND</td>
+<td>Set <code>variables.code</code> to the exact original code. Read <code>data.codeDiscountNodeByCode.id</code>.</td>
+</tr>
+<tr>
+<td>INSPECT</td>
+<td>Pass that entire ID unchanged in <code>variables.id</code>. Read <code>data.discountNode.discount.status</code> and <code>data.discountNode.discount.asyncUsageCount</code>.</td>
+</tr>
+</tbody></table></div>
+
+
+</main></body></html>

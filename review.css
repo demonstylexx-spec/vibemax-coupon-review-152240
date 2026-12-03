@@ -6,3 +6,11 @@ a { color: #174d83; text-underline-offset: .16em; }
 li { padding-inline-start: .35rem; margin-block: .85rem; }
 ol { padding-inline-start: 1.65rem; }
 video { display: block; width: 100%; height: auto; margin-block: 1.5rem; }
+h2 { margin: 1.7rem 0 .6rem; font-size: 1.32rem; }
+pre { overflow-x: auto; border: 1px solid #c8cdd1; border-radius: .25rem; padding: .75rem; background: #f5f6f8; }
+code { font-size: .88em; overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+.tables { overflow: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .55rem; border: 1px solid #c8cdd1; text-align: left; vertical-align: top; }
+video { background: #111; }

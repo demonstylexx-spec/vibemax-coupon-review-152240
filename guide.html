@@ -1,26 +1,22 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merchant guide | VibeMax Coupon Executor</title>
-<link rel="stylesheet" href="./review.css">
-</head>
-<body>
-<main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Merchant guide | VibeMax Coupon Executor</title><link rel="stylesheet" href="./review.css"></head><body><main>
 <nav aria-label="Resources"><a href="./">Review resources</a></nav>
 <h1>Set up and test a member coupon</h1>
-<p>For the rupiah example, use a Shopify development store with an active Online Store, a published physical product priced at Rp 100,000 and a synthetic customer. To test shipping, configure a paid shipping rate for an Indonesian destination.</p>
+<p>Use a Shopify development store with an active Online Store, an in-stock physical product published for one-time purchases and a synthetic customer. Use a market where checkout currency matches the store base currency. To reproduce the amounts below, use IDR and a product priced at Rp 100,000. The development-store workflow runs inside Shopify Admin and generates a sample approval for your own store. You can complete the built-in sample without an external issuer account.</p>
+<p><a href="./vibemax-coupon-executor.en.mp4">Watch the English screencast</a> · <a href="./reviewer-instructions.en.txt" download>Download the plain-text instructions</a> · <a href="./sample-values.json">IDR example values</a></p>
 <ol>
-<li>Install VibeMax Coupon Executor on your development store. Review the permissions requested by Shopify, select <strong>Install</strong>, then open the embedded app.</li>
-<li>In Shopify Admin, open <strong>Customers</strong> and select your synthetic customer. Copy the numeric ID at the end of that customer’s page URL.</li>
-<li>Open <strong>Discounts → Create discount</strong>, then choose <strong>VibeMax Member Coupon</strong> under the app. On a fresh development installation, read the terms, select the authorization checkbox if you agree, and choose <strong>Enable development connection</strong>.</li>
-<li>Enter your own test customer’s numeric ID. Select <strong>Welcome discount (IDR)</strong>, then <strong>Review sample coupon</strong>. Review the customer, code, dates, one-use limit and qualifying subtotal. Select <strong>Create discount</strong>, copy the code, and open <strong>View discount details</strong>. You can reopen the same coupon from the Shopify Discounts list.</li>
-<li>Open the storefront, add one test product, and proceed to checkout using the assigned test customer. Apply the new code. A Rp 100,000 merchandise subtotal is below the Rp 150,000 minimum. Change the cart quantity to two and confirm a Rp 15,000 deduction on Rp 200,000 of qualifying merchandise. Shipping and taxes depend on your store.</li>
-<li>To test domestic shipping separately, create a second coupon using <strong>Indonesia domestic shipping</strong>. In checkout, remove the welcome discount, enter an eligible Indonesian address, choose a paid rate and apply the shipping code. The eligible shipping charge becomes free.</li>
+<li>Install the app on the development store. Review its requested access, choose Install, and open the embedded app. The Member coupons section contains Create member coupon and Setup guide.</li>
+<li>Open Customers in Shopify Admin and select your synthetic customer. Copy the numeric customer ID at the end of the customer page URL. Use that same customer for checkout.</li>
+<li>In Shopify Admin, open Discounts → Create discount. Under VibeMax Coupon Executor, choose VibeMax Member Coupon. The page heading is Create member coupon. On the first visit, review the terms, tick the authorization checkbox if you agree, and choose Enable development connection.</li>
+<li>Enter the test customer ID, select Welcome discount (IDR), and choose Review sample coupon. Check the customer, code, dates, minimum qualifying subtotal of Rp 150,000, Rp 15,000 discount and one-use limit. Choose Create discount. Copy the code shown under Discount created and open View discount details. Return to the Shopify Discounts list and reopen that code to see the same coupon.</li>
+<li>Open your development storefront. For a password-protected development store, use Online Store → View your online store from Admin. Add one Rp 100,000 item and proceed to checkout. Use the assigned test customer&#x27;s email in Contact. If your store requires sign-in, sign in as that customer. Apply the code and wait for the order summary to update. At a merchandise subtotal of Rp 100,000, the code is below its minimum and gives no discount.</li>
+<li>Return to the cart, change the quantity to two and open checkout again. Apply the same code if it is no longer present. The order summary should show Rp 200,000 in merchandise and a separate deduction of Rp 15,000. In another store base currency, use a product priced at 100 units. The sample gives 15 off a qualifying subtotal of 150. In our IDR test the shipping rate was Rp 48,229 and the final total was Rp 233,229. Your shipping rate and tax may differ. You can stop once you see the updated total.</li>
+<li>To test the shipping rule separately, return to Discounts → Create discount → VibeMax Member Coupon. Use the same test customer and select Indonesia domestic shipping. Review the terms, create the coupon, and copy its new code. Remove the welcome code at checkout, enter an eligible Indonesian address, and select a paid shipping option. Apply the shipping code and check the shipping charge and order total. Our test showed the original Rp 48,229 shipping rate crossed out, Free beside it, and a new total of Rp 200,000.</li>
+<li>Merchants with an external issuer can use the same create page. Open the English issuer exercise in <a href="./issuer-example/README.html">the issuer walkthrough</a>. On a fresh test installation, an authorized administrator can generate a connection key and share it privately with the issuing server. Issuing another key replaces the current one. Use the included offline reference issuer or your own compatible issuer to sign a store-specific approval. Paste only the approval into Approved coupon and select Review approval. Check the product, customer, validity and one-use limit before choosing Create discount. To reproduce the film, set Rp 12,000 off Rp 150,000 of eligible merchandise for one chosen product and one week. With two eligible Rp 100,000 items, the expected merchandise total after discount is Rp 188,000.</li>
+<li>To check a missing receipt, keep the original code and operation ID. Use <a href="./issuer-example/recovery.html">the receipt recovery guide</a> to FIND that code, compare the Shopify ID with the saved Admin discount, then INSPECT status and usage. The walkthrough does this after a successful creation. Prepare fresh terms for each new coupon; the codes and customer shown in the film belong to its development store.</li>
 </ol>
-<p>Merchant stores with a compatible issuing system use <strong>Approved coupon</strong>. Open the embedded app’s <strong>Integration guide</strong> for server integration. Keep the connection key on your issuing server.</p>
-<p><a href="./sample-values.json">View the synthetic IDR test scenario</a></p>
-</main>
-</body>
-</html>
+<section><h2>Issuer integration and receipt recovery</h2>
+<p><a href="./issuer-example/README.html">Sign and review a store-specific approval</a> using the offline Python example, including the product-specific coupon shown in the film.</p>
+<p><a href="./issuer-example/recovery.html">Find and inspect the created coupon</a> using its exact code and Shopify discount ID.</p>
+<p>Download the <a href="./issuer-example/issuer_approval.py" download>approval signer</a> and the <a href="./issuer-example/inspect_coupon.py" download>read-only receipt client</a>. The examples require Python 3 and its standard library.</p></section>
+</main></body></html>
