@@ -95,5 +95,5 @@ Rp 200,000 merchandise − Rp 12,000 issuer discount + Rp 48,229 shipping = Rp 2
 FIND returned the same discount, ID 1568409026882. INSPECT confirmed ACTIVE with 0 uses. Keep the original code.
 
 25
-00:03:44,583 --> 00:03:53,250
-Visiting /internal/coupons in a browser shows merchant instructions. Open the setup guide for the full five-step workflow.
+00:03:44,583 --> 00:03:53,417
+On this QA installation, visiting /internal/coupons opens merchant instructions. Follow the link to the five-step setup guide.
