@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign a coupon approval | VibeMax Coupon Executor</title><link rel="stylesheet" href="../review.css"></head><body><main>
 <nav aria-label="Resources"><a href="../">Review resources</a> · <a href="../guide.html">Merchant guide</a></nav><h1>Test the merchant’s Approved coupon form</h1>
 <p><a href="./issuer_approval.py" download>Download the approval signer</a> · <a href="./inspect_coupon.py" download>Download the receipt client</a> · <a href="./README.en.md" download>Download this guide as Markdown</a></p>
-<p>The main review walkthrough uses <strong>Review sample coupon</strong> inside a development store. This optional exercise tests the other input to the same creation flow. A membership issuer approves terms for a particular store and customer, signs the approval on its server, and hands it to an authorized merchant. The merchant can then read the terms and choose <strong>Create discount</strong> in Shopify Admin.</p>
+<p>The manual form and its built-in signed approval work in Shopify Admin. This optional exercise is for merchants with a separate issuing server. A membership issuer approves terms for a particular store and customer, signs the approval on its server, and hands it to an authorized merchant. The merchant can then read the terms and choose <strong>Create discount</strong> in Shopify Admin.</p>
 <p>The included Python 3 script runs offline with the standard library. It prepares an unsigned test command, then signs that exact command with the installed store’s connection key. Shopify receives the creation request when the merchant confirms it in the app.</p>
 <h2>Steps on a development store</h2>
 <ol>

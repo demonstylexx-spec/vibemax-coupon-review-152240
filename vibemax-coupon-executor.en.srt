@@ -1,99 +1,125 @@
 1
-00:00:00,000 --> 00:00:12,750
-Review the requested Shopify access, then select Install.
+00:00:00,000 --> 00:00:10,907
+Install VibeMax Coupon Executor in your Shopify test store. Review access to discounts
+and select Install. This recording uses our QA copy.
 
 2
-00:00:12,750 --> 00:00:18,667
-Member coupons contains the create action and the merchant setup guide.
+00:00:10,917 --> 00:00:21,032
+Open the app. Every store uses the same manual form. Skip the optional backend
+connection. No external login or key is required.
 
 3
-00:00:18,667 --> 00:00:25,333
-In Admin → Customers, copy the last number from your own test customer’s URL. Example: /customers/123456789.
+00:00:21,042 --> 00:00:29,948
+In Customers, open a test customer. Copy the number at the end of the customer URL. Use
+your own customer ID.
 
 4
-00:00:25,333 --> 00:00:34,667
-Discounts → Create discount → VibeMax Member Coupon. This recording uses a dedicated QA installation.
+00:00:29,958 --> 00:00:34,615
+Open Discounts and select Create discount at the top right.
 
 5
-00:00:34,667 --> 00:00:43,000
-Review the terms, select the authorization checkbox, then select Enable development connection.
+00:00:34,625 --> 00:00:43,448
+Under VibeMax Coupon Executor, choose VibeMax Member Coupon. The QA label identifies our
+recording copy.
 
 6
-00:00:43,000 --> 00:00:49,167
-Enter the test customer ID, choose Welcome discount (IDR), and select Review sample coupon.
+00:00:43,458 --> 00:00:50,407
+The first section is Create coupon manually. Leave the optional Approved coupon field
+empty.
 
 7
-00:00:49,167 --> 00:00:59,750
-One use by the assigned customer. Rp 15,000 off a qualifying merchandise subtotal of Rp 150,000.
+00:00:50,417 --> 00:00:56,573
+Enter the customer ID. Choose Fixed amount and use the currency displayed by your store.
 
 8
-00:00:59,750 --> 00:01:06,833
-Select Create discount. Shopify returns a new code. Open View discount details.
+00:00:56,583 --> 00:01:07,365
+Here we enter 15000 off a minimum of 150000 rupiah, valid for seven days. Confirm
+authorization and select Review coupon.
 
 9
-00:01:06,833 --> 00:01:14,000
-Open the coupon in the Shopify Discounts list and compare the code with the one just created.
+00:01:07,375 --> 00:01:15,657
+Check the customer, code, amount, minimum, dates and one-use limit. Select Create
+discount once.
 
 10
-00:01:14,000 --> 00:01:19,917
-On the development storefront, add one Coupon acceptance test item at Rp 100,000.
+00:01:15,667 --> 00:01:21,448
+Copy the code Shopify created, then open View discount details.
 
 11
-00:01:19,917 --> 00:01:25,250
-One item brings the merchandise subtotal to Rp 100,000.
+00:01:21,458 --> 00:01:28,365
+Check the active status and the usage limit. You can reopen this discount from the
+Discounts list.
 
 12
-00:01:25,250 --> 00:01:31,333
-Choose Check out from the cart to see the Shopify order summary.
+00:01:28,375 --> 00:01:36,698
+Add one in-stock item priced at 100000 rupiah. Choose a one-time purchase and check out
+in the store currency.
 
 13
-00:01:31,333 --> 00:01:39,417
-Enter the assigned customer’s email and a synthetic Indonesian shipping address.
+00:01:36,708 --> 00:01:45,490
+Use the assigned customer’s email. Apply the code. At 100000 rupiah, the subtotal is
+below the minimum.
 
 14
-00:01:39,417 --> 00:01:49,833
-Apply the code. At Rp 100,000, Shopify shows that the code is valid but cannot apply.
+00:01:45,500 --> 00:01:53,115
+Return to the cart. Increase the quantity to two, and check out again. Reapply the code
+if needed.
 
 15
-00:01:49,833 --> 00:01:57,917
-Change quantity to two. Qualifying merchandise totals Rp 200,000.
+00:01:53,125 --> 00:02:02,990
+The subtotal is now 200000 rupiah. Shopify deducts 15000. That leaves 185000 before
+shipping.
 
 16
-00:01:57,917 --> 00:02:10,833
-Rp 200,000 merchandise − Rp 15,000 discount + Rp 48,229 shipping = Rp 233,229.
+00:02:03,000 --> 00:02:14,323
+We used the Shopify test gateway. With shipping, the confirmed total is 233229 rupiah.
+You can stop before payment.
 
 17
-00:02:10,833 --> 00:02:20,917
-Use the same customer, select Indonesia domestic shipping, review the terms, and create a separate code.
+00:02:14,333 --> 00:02:22,782
+In a fresh checkout, the same customer tries the code again. Shopify reports that it has
+reached its usage limit.
 
 18
-00:02:20,917 --> 00:02:34,000
-Remove the welcome coupon and apply the shipping code. Shipping changes from Rp 48,229 to Free. The final total is Rp 200,000.
+00:02:22,792 --> 00:02:31,573
+To try the optional approval workflow, prepare a new manual coupon. Stop at Review
+coupon before creating it.
 
 19
-00:02:34,000 --> 00:02:45,667
-Use the store’s authorized connection key on the issuing server. Replacing it invalidates the previous key.
+00:02:31,583 --> 00:02:41,365
+Expand Use this signed approval in Approved coupon. Copy the entire signed text, hidden
+here for privacy. Select Start over.
 
 20
-00:02:45,667 --> 00:02:54,083
-Under Approved coupon, paste the short-lived authorization from your issuer and select Review approval.
+00:02:41,375 --> 00:02:49,657
+In the same store and staff account, paste it into Coupon approval within fifteen
+minutes. Select Review approval.
 
 21
-00:02:54,083 --> 00:03:08,750
-Confirm the product ID, test customer, start and end dates, Rp 150,000 minimum and Rp 12,000 discount.
+00:02:49,667 --> 00:02:57,865
+Compare the code and terms. Select Create discount once to issue it. No separate issuer
+credentials are needed.
 
 22
-00:03:08,750 --> 00:03:17,333
-Select Create discount and open the new Shopify discount details. Confirm the code and active status.
+00:02:57,875 --> 00:03:05,740
+For a shipping coupon, choose Free shipping to Indonesia, set the minimum to zero and
+review the destination.
 
 23
-00:03:17,333 --> 00:03:31,250
-Rp 200,000 merchandise − Rp 12,000 issuer discount + Rp 48,229 shipping = Rp 236,229.
+00:03:05,750 --> 00:03:12,573
+Create the shipping discount. Copy this separate code and remove any other discounts at
+checkout.
 
 24
-00:03:31,250 --> 00:03:44,583
-FIND returned the same discount, ID 1568409026882. INSPECT confirmed ACTIVE with 0 uses. Keep the original code.
+00:03:12,583 --> 00:03:22,448
+Use the assigned customer, an Indonesian address and a paid shipping rate. Here delivery
+costs 48229 rupiah.
 
 25
-00:03:44,583 --> 00:03:53,417
-On this QA installation, visiting /internal/coupons opens merchant instructions. Follow the link to the five-step setup guide.
+00:03:22,458 --> 00:03:29,490
+Apply the shipping code. Delivery becomes free and the total drops to 200000 rupiah.
+
+26
+00:03:29,500 --> 00:03:37,240
+Change to another customer before redemption. Shopify rejects the code and restores the
+full shipping charge.

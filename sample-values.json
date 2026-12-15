@@ -1,8 +1,8 @@
 {
-  "purpose": "Illustrative Shopify development-store test values",
+  "purpose": "Illustrative Shopify manual coupon test values",
   "currency": "IDR",
   "product_unit_price": 100000,
-  "welcome_coupon": {
+  "manual_coupon": {
     "minimum_qualifying_merchandise_subtotal": 150000,
     "fixed_discount": 15000,
     "one_item_expected_discount": 0,

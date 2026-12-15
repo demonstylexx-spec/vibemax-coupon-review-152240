@@ -1,6 +1,6 @@
 # Test the merchant’s Approved coupon form
 
-The main review walkthrough uses **Review sample coupon** inside a development store. This optional exercise tests the other input to the same creation flow. A membership issuer approves terms for a particular store and customer, signs the approval on its server, and hands it to an authorized merchant. The merchant can then read the terms and choose **Create discount** in Shopify Admin.
+The manual form and its built-in signed approval work in Shopify Admin. This optional exercise is for merchants with a separate issuing server. A membership issuer approves terms for a particular store and customer, signs the approval on its server, and hands it to an authorized merchant. The merchant can then read the terms and choose **Create discount** in Shopify Admin.
 
 The included Python 3 script runs offline with the standard library. It prepares an unsigned test command, then signs that exact command with the installed store’s connection key. Shopify receives the creation request when the merchant confirms it in the app.
 
